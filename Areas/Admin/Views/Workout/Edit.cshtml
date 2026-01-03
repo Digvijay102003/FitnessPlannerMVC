@@ -1,0 +1,48 @@
+﻿@using FitnessPlannerMVC.Models
+@model Workout
+@{
+    Layout = "_LayoutSidebar";
+}
+
+<h2>Update Workout</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Duration (minutes)</label>
+        <input asp-for="Duration" class="form-control" type="number" />
+    </div>
+
+    <div class="mb-3">
+        <label>Video URL</label>
+        <input asp-for="VideoUrl" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Category</label>
+        <select asp-for="CategoryId" class="form-control">
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Image</label>
+        <input type="file" name="ImageFile" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-dark">Back</a>
+</form>
+

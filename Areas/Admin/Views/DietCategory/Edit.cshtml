@@ -1,0 +1,24 @@
+﻿@model FitnessPlannerMVC.Models.DietCategory
+@{
+    Layout = "_LayoutSidebar";
+}
+
+<h2>Edit Diet Category</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-success">Update</button>
+    <a asp-action="Index" class="btn btn-dark">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

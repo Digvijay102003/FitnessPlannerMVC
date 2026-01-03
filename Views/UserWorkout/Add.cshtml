@@ -1,0 +1,28 @@
+﻿@using FitnessPlannerMVC.Models
+
+@{
+    Layout = "_LayoutSidebar";
+    var workout = ViewBag.Workout as Workout;
+}
+
+<h2>Add Workout to Routine</h2>
+
+<h4>@workout.Name</h4>
+
+<form method="post">
+    <input name="workoutId" value="@workout.Id" type="hidden"/>
+
+    <div class="mb-3">
+        <label>Select Day</label>
+        <select value="dayOfWeek" class="form-control">
+            @foreach(var day in ViewBag.Days)
+            {
+                <option value="@day">@day</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Add</button>
+    <a asp-action="MyRoutine" class="btn btn-dark">Cancel</a>
+</form>
+

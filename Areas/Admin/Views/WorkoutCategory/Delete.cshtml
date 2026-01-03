@@ -1,0 +1,18 @@
+﻿@using FitnessPlannerMVC.Models
+@model WorkoutCategory
+@{
+	Layout = "_LayoutSidebar";
+}
+
+<h2>Delete Category</h2>
+
+<div class="alert alert-danger">
+	Are you sure you want to delete category?
+</div>
+
+<h4>@Model.Name</h4>
+
+<form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+	<button class="btn btn-danger">Delete</button>
+	<a asp-action="Index" class="btn btn-dark">Cancel</a>
+</form>

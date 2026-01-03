@@ -1,0 +1,41 @@
+﻿@model IEnumerable<UserWorkout>
+@{
+    Layout = "_LayoutSidebar";
+}
+
+<h2>My Workout Routine</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>Workout</th>
+            <th>Category</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DayOfWeek</td>
+                <td>@item.Workout.Name</td>
+                <td>@item.Workout.Category.Name</td>
+                <td>
+                    @if (item.IsCompleted)
+                    {
+                        <span class="badge bg-success">Completed</span>
+                    }
+                    else
+                    {
+                        <form asp-action="MarkComplete" method="post" style="display:inline" >
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn btn-sm btn-success">Mark Completed</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

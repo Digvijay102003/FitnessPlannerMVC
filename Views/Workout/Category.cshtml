@@ -1,0 +1,37 @@
+﻿@model WorkoutCategory
+@{
+	Layout = "_LayoutSidebar";
+}
+
+<h2>@Model.Name Workouts</h2>
+<hr />
+
+@if(!Model.Workouts.Any())
+{
+	<h2>No Workouts Available !!!</h2>
+}
+else
+{
+	<div class="row">
+		@foreach(var item in Model.Workouts)
+		{
+			<div class="col-md-4 mb-3">
+				<div class="card p-3">
+					<h5>@Model.Name</h5>
+					<p>@Model.Description</p>
+					<p><strong>Duration:</strong>@item.Duration</p>
+
+					@if(!string.IsNullOrEmpty(item.ImagePath))
+					{
+						<img src="@item.ImagePath" class="img-fluid mb-3"/>
+					}
+
+					@if(!string.IsNullOrEmpty(item.VideoUrl))
+					{
+						<a href="@item.VideoUrl" class="btn btn-outline-primary" target="_blank">Watch Video</a>
+					}
+				</div>
+			</div>
+		}
+	</div>
+}

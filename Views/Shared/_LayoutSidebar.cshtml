@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Fitness Planner</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+
+   <div class="d-flex">
+        <div class="bg-dark text-white p-3" style="width:220px;height:100vh">
+            <h4>Fitness Planner</h4>
+            <hr />
+            <ul class="nav flex-column">
+                @* <li class="nav-item">
+                    <a class="nav-link text-white" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                </li> *@
+                
+                @if(User.IsInRole("Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="Users" asp-action="Index">Manage Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="WorkoutCategory" asp-action="Index">Workout Category</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="Workout" asp-action="Index">Workout</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="DietCategory" asp-action="Index">Diet Category</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="DietMeal" asp-action="Index">Diet Meal</a>
+                    </li>
+                
+                }
+
+                @if (User.IsInRole("User"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Workout" asp-action="Index">Workouts</a>
+                    </li>
+                }
+
+                <li class="nav-item">
+                    <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/">
+                          <button type="submit" class="btn btn-danger mt-3 w-100">Logout</button> 
+                    </form>
+                </li>
+                
+        </div>
+
+        <div class="flex-grow-1 p-4">
+            @RenderBody()
+        </div>
+   </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+﻿@model IEnumerable<WorkoutCategory>
+@{
+	Layout = "_LayoutSidebar";
+    ViewData["Title"] = "Workout Categories";
+
+}
+
+<h2>Workout Categories</h2>
+
+<hr />
+
+<div class="row">
+	@foreach(var cat in Model)
+	{
+		<div class="col-md-4 mb-3">
+			<div class="card p-3">
+				<h4>@cat.Name</h4>
+				<a class="btn btn-primary mt-2"
+				asp-action="Category"
+				asp-route-Id="@cat.Id">
+				View Workouts
+				</a>
+
+				<a asp-action="Add" 
+				asp-controller="UserWorkout"
+				asp-route-workoutId="@cat.Id"
+				class="btn btn-success btn-sm mt-3">
+				Add To Routine</a>
+			</div>
+		</div>
+	}
+</div>

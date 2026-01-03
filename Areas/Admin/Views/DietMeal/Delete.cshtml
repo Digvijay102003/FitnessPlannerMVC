@@ -1,0 +1,16 @@
+﻿@model FitnessPlannerMVC.Models.DietMeal
+@{
+    Layout = "_LayoutSidebar";
+}
+
+<h2>Delete Diet Meal</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete <strong>@Model.Name</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

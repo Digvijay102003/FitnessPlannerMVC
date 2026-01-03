@@ -1,0 +1,54 @@
+﻿@model FitnessPlannerMVC.Models.DietMeal
+@{
+    Layout = "_LayoutSidebar";
+}
+
+<h2>Add Diet Meal</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Meal Type</label>
+        <select asp-for="MealType" asp-items="ViewBag.MealTypes" class="form-control"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Category</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control">
+            <option value="">-- Select Category --</option>
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+        <label>Calories</label>
+        <input asp-for="Calories" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Protein</label>
+        <input asp-for="Protein" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Carbs</label>
+        <input asp-for="Carbs" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Fats</label>
+        <input asp-for="Fats" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-dark">Back</a>
+</form>

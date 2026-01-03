@@ -1,0 +1,26 @@
+﻿@using FitnessPlannerMVC.Models
+@model WorkoutCategory
+@{
+	Layout = "_LayoutSidebar";
+}
+
+<h2>Update Categories</h2>
+
+<form method="post">
+
+	<input type="hidden" asp-for="Id" />
+
+	<div class="mb-3">
+		<label>Name</label>
+		<input asp-for="Name" class="form-control" />
+		<span asp-validation-for="Name" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label>Description</label>
+		<textarea asp-for="Description" class="form-control"></textarea>
+	</div>
+
+	<button class="btn btn-warning">Update</button>
+	<a asp-action="Index" class="btn btn-dark">Back</a>
+</form>

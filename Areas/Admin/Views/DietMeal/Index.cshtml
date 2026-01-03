@@ -1,0 +1,38 @@
+﻿@using FitnessPlannerMVC.Models
+@model IEnumerable<DietMeal>
+@{
+	Layout = "_LayoutSidebar";
+}
+
+<h2>Diet Meals</h2>
+
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add Meal</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Meal Type</th>
+            <th>Category</th>
+            <th>Calories</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var meal in Model)
+        {
+            <tr>
+                <td>@meal.Name</td>
+                <td>@meal.MealType</td>
+                <td>@meal.Category.Name</td>
+                <td>@meal.Calories</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@meal.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@meal.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
